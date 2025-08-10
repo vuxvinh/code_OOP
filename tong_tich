@@ -1,0 +1,29 @@
+import java.io.*;
+import java.math.BigInteger;
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) throws IOException {
+        // Mở file DATA.in
+        File file = new File("DATA.in");
+        Scanner sc = new Scanner(file);
+
+        BigInteger sum = BigInteger.ZERO; // tổng
+        BigInteger product = BigInteger.ONE; // tích
+
+        // Đọc từng số từ file
+        while (sc.hasNext()) {
+            String numStr = sc.next();
+            BigInteger num = new BigInteger(numStr);
+
+            sum = sum.add(num);
+            product = product.multiply(num);
+        }
+
+        // In kết quả
+        System.out.println(sum);
+        System.out.println(product);
+
+        sc.close();
+    }
+}
