@@ -1,0 +1,2319 @@
+J04003 - PHÂN SỐ.java
+import java.util.Scanner;
+
+public class Main{
+    static long gcd(long a, long b){
+        if(b==0) return a;
+        return gcd(b,a%b);
+    }
+    public static void main(String args[]){
+        Scanner sc = new Scanner(System.in);
+        long a = sc.nextLong(), b = sc.nextLong();
+        long g = gcd(a,b);
+        a/=g; b/=g;
+        System.out.printf("%d/%d",a,b);
+        sc.close();
+    }
+}
+J04004 - TỔNG PHÂN SỐ.java
+import java.util.Scanner;
+import java.math.BigInteger;
+
+public class Main{
+    static long gcd(long a, long b){
+        if(b==0) return a;
+        return gcd(b, a%b);
+    }
+    public static void main(String[] arg){
+        Scanner sc = new Scanner(System.in);
+        long a = sc.nextInt(), b = sc.nextInt(), c = sc.nextInt(), d = sc.nextInt();
+        long u1 = gcd(a,b), u2 = gcd(c,d);
+        a/=u1; b/=u1; c/=u2; d/=u2;
+        long m = b*d/gcd(b,d);
+        long t = a*(m/b) + c*(m/d);
+        long u = gcd(t,m);
+        t/=u; m/=u;
+        System.out.printf("%d/%d",t,m);
+        sc.close();
+    }
+}
+J04005 - KHAI BÁO LỚP THÍ SINH.java
+import java.util.Scanner;
+public class Main{
+    static class person{
+        String name, date;
+        float a, b, c;
+        public void out(){
+            System.out.printf("%s %s %.1f", name, date, a + b + c);
+        }
+        public void in(Scanner sc){
+            name = sc.nextLine();
+            date = sc.next();
+            a = sc.nextFloat();
+            b = sc.nextFloat();
+            c = sc.nextFloat();
+        }
+    }
+    public static void main(String args[]){
+        Scanner sc = new Scanner(System.in);
+        person a = new person();
+        a.in(sc);
+        a.out();
+        sc.close();
+    }
+}
+J04006 - KHAI BÁO LỚP SINH VIÊN.java
+import java.util.*;
+public class Main{
+    static String conver(String d){
+        String[] arr = d.split("/");
+        for(int i=0; i<arr.length; i++){
+            if(arr[i].length()<2) arr[i] = "0" + arr[i];
+        }
+        return arr[0] + "/" + arr[1] + "/" + arr[2];
+    }
+    public static void main(String[] a) {
+        Scanner sc=new Scanner(System.in);
+        System.out.printf("B20DCCN001 %s %s %s %.2f", sc.nextLine(), sc.nextLine(), conver(sc.next()), sc.nextFloat());
+    }
+}
+J04007 - KHAI BÁO LỚP NHÂN VIÊN.java
+import java.util.*;
+public class Main{
+    public static void main(String[] a) {
+        Scanner sc=new Scanner(System.in);
+        System.out.print("00001 ");
+        for(int i=0; i<6; i++) System.out.printf("%s ", sc.nextLine());
+    }
+}
+J04012 - BÀI TOÁN TÍNH CÔNG.java
+import java.util.*;
+
+public class Main {
+    static int sup(String s) {
+        if (s.compareTo("GD") == 0)
+            return 250000;
+        if (s.compareTo("PGD") == 0)
+            return 200000;
+        if (s.compareTo("TP") == 0)
+            return 180000;
+        return 150000;
+    }
+
+    static int ex(int l, int days) {
+        if (days >= 25)
+            return l / 5;
+        if (days >= 22)
+            return l / 10;
+        return 0;
+    }
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.printf("NV01 %s ", sc.nextLine());
+        int x = sc.nextInt();
+        int days = sc.nextInt();
+        String cv = sc.next();
+        int plus = ex(x*days, days);
+        int pc = sup(cv);
+        System.out.printf("%d %d %d %d", x * days, plus, pc, x * days + plus + pc);
+    }
+}
+J04013 - BÀI TOÁN TUYỂN SINH.java
+import java.io.FileNotFoundException;
+import java.util.Scanner;
+
+public class Main {
+
+    private static class ThiSinh {
+        private String id, name;
+        private double scoreT, scoreL, scoreH, priorityScore, totalScore, sum;
+        private String tt;
+
+        ThiSinh(String id, String name, double scoreT, double scoreL, double scoreH) {
+            this.id = id;
+            this.name = name;
+            this.scoreT = scoreT;
+            this.scoreL = scoreL;
+            this.scoreH = scoreH;
+            this.priorityScore = 0;
+            if (id.startsWith("KV1"))
+                this.priorityScore = 0.5;
+            if (id.startsWith("KV2"))
+                this.priorityScore = 1.0;
+            if (id.startsWith("KV3"))
+                this.priorityScore = 2.5;
+            this.sum = scoreT * 2 + scoreL + scoreH;
+            this.totalScore = scoreT * 2 + scoreL + scoreH + this.priorityScore;
+
+        }
+
+        void inThongTin() {
+            System.out.print(this.id + ' ' + this.name + ' ');
+            if ((int) this.priorityScore == this.priorityScore)
+                System.out.printf("%.0f ", this.priorityScore);
+            else
+                System.out.printf("%.1f ", this.priorityScore);
+            if ((int) this.sum == this.sum  )
+                System.out.printf("%.0f ", this.sum );
+            else
+                System.out.printf("%.1f ", this.sum );
+            if (this.totalScore >= 24)
+                this.tt = "TRUNG TUYEN";
+            else
+                this.tt = "TRUOT";
+            System.out.println(this.tt);
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        ThiSinh x = new ThiSinh(sc.nextLine(), sc.nextLine(), sc.nextDouble(), sc.nextDouble(), sc.nextDouble());
+        x.inThongTin();
+    }
+}
+J04015 - TÍNH THU NHẬP GIÁO VIÊN.java
+import java.util.*;
+public class Main{
+    static int sup(String s){
+        if("HT".compareTo(s) == 0) return 2000000;
+        if("HP".compareTo(s) == 0) return 900000;
+        return 500000;
+    }
+    public static void main(String[] a) {
+        Scanner sc=new Scanner(System.in);
+        String code = sc.nextLine(); 
+
+        System.out.printf("%s %s %d %d %d", code, sc.nextLine(), Integer.parseInt(code.substring(2)), sup(code.substring(0,2)),
+        sup(code.substring(0,2)) + sc.nextInt() * Integer.parseInt(code.substring(2)));
+    }
+
+J05003 - DANH SÁCH ĐỐI TƯỢNG SINH VIÊN - 1.java
+import java.util.*;
+
+public class Main {
+    static String toD(String s) {
+        String[] d = s.split("/");
+        for (int i = 0; i <= 1; i++) {
+            while (d[i].length() < 2)
+                d[i] = "0" + d[i];
+        }
+        return d[0] + "/" + d[1] + "/" + d[2];
+    }
+
+    static String msv(int i) {
+        String s = Integer.toString(i);
+        while (s.length() < 3)
+            s = "0" + s;
+        return "B20DCCN" + s;
+    }
+
+    public static void main(String[] args){
+        Scanner sc = new Scanner(System.in);
+        int t = sc.nextInt();
+        for (int i = 1; i <= t; i++) {
+            sc.nextLine();
+            System.out.printf("%s %s %s %s %.2f\n", msv(i), sc.nextLine(), sc.nextLine(), toD(sc.next()), sc.nextFloat());
+        }
+    }
+}
+J05004 - DANH SÁCH ĐỐI TƯỢNG SINH VIÊN - 2.java
+import java.util.*;
+
+public class Main {
+    static String toD(String s) {
+        String[] d = s.split("/");
+        for (int i = 0; i <= 1; i++) {
+            while (d[i].length() < 2)
+                d[i] = "0" + d[i];
+        }
+        return d[0] + "/" + d[1] + "/" + d[2];
+    }
+
+    static String stdName(String s) {
+        String[] n = s.toLowerCase().trim().split("\\s+");
+        String r = "";
+        for (int i = 0; i < n.length; i++) {
+            r = r + Character.toString(n[i].charAt(0)).toUpperCase() + n[i].substring(1) + " ";
+        }
+        return r;
+    }
+
+    static String msv(int i) {
+        String s = Integer.toString(i);
+        while (s.length() < 3)
+            s = "0" + s;
+        return "B20DCCN" + s;
+    }
+
+    public static void main(String[] args){
+        Scanner sc = new Scanner(System.in);
+        int t = sc.nextInt();
+        for (int i = 1; i <= t; i++) {
+            sc.nextLine();
+            System.out.printf("%s %s%s %s %.2f\n", msv(i), stdName(
+                    sc.nextLine()), sc.nextLine(), toD(sc.next()), sc.nextFloat());
+        }
+    }
+}
+J05005 - DANH SÁCH ĐỐI TƯỢNG SINH VIÊN - 3.java
+import java.util.*;
+
+public class Main {
+    static String toD(String s) {
+        String[] d = s.split("/");
+        for (int i = 0; i <= 1; i++) {
+            while (d[i].length() < 2)
+                d[i] = "0" + d[i];
+        }
+        return d[0] + "/" + d[1] + "/" + d[2];
+    }
+
+    static String stdName(String s) {
+        String[] n = s.toLowerCase().trim().split("\\s+");
+        String r = "";
+        for (int i = 0; i < n.length; i++) {
+            r = r + Character.toString(n[i].charAt(0)).toUpperCase() + n[i].substring(1) + " ";
+        }
+        return r;
+    }
+
+    static class sv {
+        String code, name, cl, date;
+        float gpa;
+        
+        public sv(int i, String n, String c, String d, Float s) {
+            code = "B20DCCN" + String.format("%03d", i);
+            name = stdName(n);
+            cl = c;
+            date = toD(d);
+            gpa = s;
+        }
+        
+        @Override
+        public String toString() {
+            return code + ' ' + name + cl + ' ' + date + ' ' + String.format("%.2f", gpa);
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        ArrayList<sv> a = new ArrayList<>();
+        int t = sc.nextInt();
+        for (int i = 1; i <= t; i++) {
+            sc.nextLine();
+            a.add(new sv(i, sc.nextLine(), sc.next(), sc.next(), sc.nextFloat()));
+        }
+        Collections.sort(a, new Comparator<sv>() {
+            @Override
+            public int compare(sv x, sv y){
+                if (y.gpa > x.gpa)
+                    return 1;
+                if (y.gpa < x.gpa)
+                    return -1;
+                return 0;
+            }
+        });
+        a.forEach(e -> System.out.println(e));
+    }
+}
+J05006 - DANH SÁCH ĐỐI TƯỢNG NHÂN VIÊN.java
+import java.util.*;
+
+public class Main {
+    static String toD(String s) {
+        String[] d = s.split("/");
+        for (int i = 0; i <= 1; i++) {
+            while (d[i].length() < 2)
+                d[i] = "0" + d[i];
+        }
+        return d[0] + "/" + d[1] + "/" + d[2];
+    }
+
+    static String stdName(String s) {
+        String[] n = s.toLowerCase().trim().split("\\s+");
+        String r = "";
+        for (int i = 0; i < n.length; i++) {
+            r = r + Character.toString(n[i].charAt(0)).toUpperCase() + n[i].substring(1) + " ";
+        }
+        return r;
+    }
+
+    static class sv {
+        String code, name, gender, address, date, tax, day;
+        float gpa;
+        
+        public sv(int i, String n, String c, String d, String add, String t, String day) {
+            code = String.format("%05d", i);
+            name = stdName(n);
+            gender = c;
+            date = d;
+            address = add;
+            tax = t;
+            this.day = day;
+        }
+        
+        @Override
+        public String toString() {
+            return code + ' ' + name + gender + ' ' + date + ' ' + address + ' ' + tax + ' ' + day;
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        ArrayList<sv> a = new ArrayList<>();
+        int t = sc.nextInt();
+        sc.nextLine();
+        for (int i = 1; i <= t; i++) {
+            a.add(new sv(i, sc.nextLine(), sc.nextLine(), sc.nextLine(), sc.nextLine(), sc.nextLine(), sc.nextLine()));
+        }
+        a.forEach(e -> System.out.println(e));
+    }
+}
+J05007 - SẮP XẾP DANH SÁCH ĐỐI TƯỢNG NHÂN VIÊN.java
+import java.util.*;
+import java.text.*;
+public class Main {
+    static String toD(String s) {
+        String[] d = s.split("/");
+        for (int i = 0; i <= 1; i++) {
+            while (d[i].length() < 2)
+                d[i] = "0" + d[i];
+        }
+        return d[0] + "/" + d[1] + "/" + d[2];
+    }
+
+    static String stdName(String s) {
+        String[] n = s.toLowerCase().trim().split("\\s+");
+        String r = "";
+        for (int i = 0; i < n.length; i++) {
+            r = r + Character.toString(n[i].charAt(0)).toUpperCase() + n[i].substring(1) + " ";
+        }
+        return r;
+    }
+
+    static class sv {
+        String code, name, gender, address, date, tax, day;
+        float gpa;
+        
+        public sv(int i, String n, String c, String d, String add, String t, String day) {
+            code = String.format("%05d", i);
+            name = stdName(n);
+            gender = c;
+            date = d;
+            address = add;
+            tax = t;
+            this.day = day;
+        }
+        
+        @Override
+        public String toString() {
+            return code + ' ' + name + gender + ' ' + date + ' ' + address + ' ' + tax + ' ' + day;
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        ArrayList<sv> a = new ArrayList<>();
+        int t = sc.nextInt();
+        sc.nextLine();
+        for (int i = 1; i <= t; i++) {
+            a.add(new sv(i, sc.nextLine(), sc.nextLine(), sc.nextLine(), sc.nextLine(), sc.nextLine(), sc.nextLine()));
+        }
+        SimpleDateFormat f = new SimpleDateFormat("dd/mm/yyyy");
+        a.sort((sv x, sv y) -> {
+            int c = 0;
+            try{
+                c = f.parse(x.date).compareTo(f.parse(y.date));
+            }catch (ParseException e){
+
+            }
+            return c;
+        });
+        a.forEach(e -> System.out.println(e));
+    }
+}
+J05018 - BẢNG ĐIỂM HỌC SINH.java
+import java.util.*;
+public class Main {
+
+    static class o {
+        String code, name, type;
+        Double tbc;
+
+        public o(int code, String name, Double x) {
+            this.code = "HS" + String.format("%02d", code);
+            this.name = name;
+            this.tbc = Math.round(x/12*10)/10.0;
+            if (tbc >= 9)
+                type = "XUAT SAC";
+            else if (tbc >= 8)
+                type = "GIOI";
+            else if (tbc >= 7)
+                type = "KHA";
+            else if (tbc >= 5)
+                type = "TB";
+            else
+                type = "YEU";
+        }
+        
+        @Override
+        public String toString() {
+            return code + ' ' + name + ' ' + tbc + ' ' + type;
+        }
+    }
+
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        ArrayList<o> a = new ArrayList<>();
+        for (int i = 1; i <= n; i++) {
+            sc.nextLine();
+            String name = sc.nextLine();
+            double x = 0;
+            for (int j = 0; j < 10; j++) {
+                if (j <= 1)
+                    x += sc.nextDouble() * 2;
+                else
+                    x += sc.nextDouble();
+            }
+            a.add(new o(i, name, x));
+        }
+        a.sort((o x, o y) -> {
+            if (x.tbc.compareTo(y.tbc) == 0)
+                return x.code.compareTo(y.code);
+            return y.tbc.compareTo(x.tbc);
+        });
+        a.forEach(e -> System.out.println(e));
+    }
+}
+J05020 - SẮP XẾP SINH VIÊN THEO LỚP.java
+import java.util.*;
+public class Main {
+    static char up(char x) {
+        if ('a' <= x && x <= 'z')
+            return (char) ((int) x - 32);
+        return x;
+    }
+
+    static String re(String name) {
+        String[] a = name.split("[' ']+");
+        String r = "";
+        for (int i = 0; i < a.length; i++) {
+            if (a[i].length() == 0)
+                continue;
+            String s = Character.toString(up(a[i].charAt(0))) + a[i].substring(1);
+            r += s + " ";
+        }
+        return r;
+    }
+
+    static class student {
+        String code, name, method, mail;
+
+        public student(String c, String n, String m, String em) {
+            code = c;
+            name = n;
+            method = m;
+            mail = em;
+        }
+
+        public boolean big(student b) {
+            if (code.compareTo(b.code) > 0)
+                return true;
+            return false;
+        }
+
+        public String toString() {
+            return code + " " + name + ' ' + method + " " + mail;
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        ArrayList<student> a = new ArrayList<>();
+        sc.nextLine();
+        for (int i = 0; i < n; i++) {
+            a.add(new student(sc.nextLine(), sc.nextLine(), sc.nextLine(), sc.nextLine()));
+        }
+        a.sort((student x, student y) ->{
+            if(x.method.compareTo(y.method) == 0) return x.code.compareTo(y.code);
+            return x.method.compareTo(y.method);
+        });
+        a.forEach(e->System.out.println(e));
+    }
+}
+J05021 - SẮP XẾP THEO MÃ SINH VIÊN.java
+import java.util.*;
+public class Main {
+    static char up(char x) {
+        if ('a' <= x && x <= 'z')
+            return (char) ((int) x - 32);
+        return x;
+    }
+
+    static String re(String name) {
+        String[] a = name.split("[' ']+");
+        String r = "";
+        for (int i = 0; i < a.length; i++) {
+            if (a[i].length() == 0)
+                continue;
+            String s = Character.toString(up(a[i].charAt(0))) + a[i].substring(1);
+            r += s + " ";
+        }
+        return r;
+    }
+
+    static class student {
+        String code, name, method, mail;
+
+        public student(String c, String n, String m, String em) {
+            code = c;
+            name = n;
+            method = m;
+            mail = em;
+        }
+
+        public boolean big(student b) {
+            if (code.compareTo(b.code) > 0)
+                return true;
+            return false;
+        }
+
+        public String toString() {
+            return code + " " + name + ' ' + method + " " + mail;
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        ArrayList<student> a = new ArrayList<>();
+        while(sc.hasNextLine()) a.add(new student(sc.nextLine(), sc.nextLine(), sc.nextLine(), sc.nextLine()));
+        a.sort((student x, student y) ->{
+            return x.code.compareTo(y.code);
+        });
+        a.forEach(e->System.out.println(e));
+    }
+}
+J05022 - LIỆT KÊ SINH VIÊN THEO LỚP.java
+import java.util.*;
+public class Main {
+    static char up(char x) {
+        if ('a' <= x && x <= 'z')
+            return (char) ((int) x - 32);
+        return x;
+    }
+
+    static String re(String name) {
+        String[] a = name.split("[' ']+");
+        String r = "";
+        for (int i = 0; i < a.length; i++) {
+            if (a[i].length() == 0)
+                continue;
+            String s = Character.toString(up(a[i].charAt(0))) + a[i].substring(1);
+            r += s + " ";
+        }
+        return r;
+    }
+
+    static class student {
+        String code, name, method, mail;
+
+        public student(String c, String n, String m, String em) {
+            code = c;
+            name = n;
+            method = m;
+            mail = em;
+        }
+
+        public boolean big(student b) {
+            if (code.compareTo(b.code) > 0)
+                return true;
+            return false;
+        }
+
+        public String toString() {
+            return code + " " + name + ' ' + method + " " + mail;
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        ArrayList<student> a = new ArrayList<>();
+        int n = sc.nextInt();
+        sc.nextLine();
+        for(int i=0;i<n;i++){
+            a.add(new student(sc.nextLine(), sc.nextLine(), sc.nextLine(), sc.nextLine()));
+        }
+        int q = sc.nextInt();
+        while(q-->0){
+            String cl = sc.next();
+            System.out.printf("DANH SACH SINH VIEN LOP %s:\n", cl);
+            a.forEach(e -> {
+                if(e.method.compareTo(cl) == 0) System.out.println(e);
+            });
+        }
+    }
+}
+J05023 - LIỆT KÊ SINH VIÊN THEO KHÓA.java
+import java.util.*;
+public class Main {
+    static char up(char x) {
+        if ('a' <= x && x <= 'z')
+            return (char) ((int) x - 32);
+        return x;
+    }
+
+    static String re(String name) {
+        String[] a = name.split("[' ']+");
+        String r = "";
+        for (int i = 0; i < a.length; i++) {
+            if (a[i].length() == 0)
+                continue;
+            String s = Character.toString(up(a[i].charAt(0))) + a[i].substring(1);
+            r += s + " ";
+        }
+        return r;
+    }
+
+    static class student {
+        String code, name, method, mail;
+
+        public student(String c, String n, String m, String em) {
+            code = c;
+            name = n;
+            method = m;
+            mail = em;
+        }
+
+        public boolean big(student b) {
+            if (code.compareTo(b.code) > 0)
+                return true;
+            return false;
+        }
+
+        public String toString() {
+            return code + " " + name + ' ' + method + " " + mail;
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        ArrayList<student> a = new ArrayList<>();
+        int n = sc.nextInt();
+        sc.nextLine();
+        for(int i=0;i<n;i++){
+            a.add(new student(sc.nextLine(), sc.nextLine(), sc.nextLine(), sc.nextLine()));
+        }
+        int q = sc.nextInt();
+        while(q-->0){
+            String cl = sc.next();
+            System.out.printf("DANH SACH SINH VIEN KHOA %s:\n", cl);
+            a.forEach(e -> {
+                if(e.method.substring(1, 3).compareTo(cl.substring(2)) == 0) System.out.println(e);
+            });
+        }
+    }
+}
+J05024 - LIỆT KÊ SINH VIÊN THEO NGÀNH.java
+import java.util.*;
+public class Main {
+    static char up(char x) {
+        if ('a' <= x && x <= 'z')
+            return (char) ((int) x - 32);
+        return x;
+    }
+
+    static String re(String name) {
+        String[] a = name.split("[' ']+");
+        String r = "";
+        for (int i = 0; i < a.length; i++) {
+            if (a[i].length() == 0)
+                continue;
+            String s = Character.toString(up(a[i].charAt(0))) + a[i].substring(1);
+            r += s + " ";
+        }
+        return r;
+    }
+
+    static class student {
+        String code, name, method, mail;
+
+        public student(String c, String n, String m, String em) {
+            code = c;
+            name = n;
+            method = m;
+            mail = em;
+        }
+
+        public boolean big(student b) {
+            if (code.compareTo(b.code) > 0)
+                return true;
+            return false;
+        }
+
+        public String toString() {
+            return code + " " + name + ' ' + method + " " + mail;
+        }
+    }
+
+    public static void main(String[] args) {
+        HashMap<String, String> hm = new HashMap<>();
+        hm.put("Ke toan", "DCKT");
+        hm.put("Cong nghe thong tin", "DCCN");
+        hm.put("An toan thong tin", "DCAT");
+        hm.put("Vien thong", "DCVT");
+        hm.put("Dien tu", "DCDT"); 
+        Scanner sc = new Scanner(System.in);
+        ArrayList<student> a = new ArrayList<>();
+        int n = sc.nextInt();
+        sc.nextLine();
+        for(int i=0;i<n;i++){
+            a.add(new student(sc.nextLine(), sc.nextLine(), sc.nextLine(), sc.nextLine()));
+        }
+        int q = sc.nextInt();
+        sc.nextLine();
+        while(q-->0){
+            String nganh = sc.nextLine();
+            String s = hm.get(nganh);
+            System.out.printf("DANH SACH SINH VIEN NGANH %s:\n", nganh.toUpperCase());
+            a.forEach(e -> {
+                if(s.compareTo("DCCN") == 0 || s.compareTo("DCAT") == 0){
+                    if(e.code.indexOf(s) > -1 && !e.method.startsWith("E")) System.out.println(e);
+                }else{
+                    if(e.code.indexOf(s) > -1) System.out.println(e);
+                }
+            });
+        }
+    }
+}
+J05025 - SẮP XẾP DANH SÁCH GIẢNG VIÊN.java
+import java.util.*;
+public class Main {
+
+    static class ob {
+        String code, name, field, last;
+
+        public ob(int i, String name, String s){
+            code = "GV" + String.format("%02d", i);
+            String[] a = name.split("\\s+");
+            last = a[a.length - 1];
+            this.name = name;
+            String[] b = s.split("\\s+");
+            field = "";
+            for(String x:b){
+                field+=Character.toString(x.charAt(0)).toUpperCase();
+            }
+        }
+
+        public String toString() {
+            return code + ' ' + name + ' ' + field;
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        ArrayList<ob> a = new ArrayList<>();
+        sc.nextLine();
+        for(int i=0;i<n;i++){
+            a.add(new ob(i+1, sc.nextLine(), sc.nextLine()));
+        }
+        a.sort((ob x, ob y) -> {
+            if(x.last.compareTo(y.last) == 0) return x.code.compareTo(y.code);
+            return x.last.compareTo(y.last);
+        });
+        a.forEach(e -> System.out.println(e));
+    }
+}
+J05026 - DANH SÁCH GIẢNG VIÊN THEO BỘ MÔN.java
+import java.util.*;
+public class Main {
+
+    static String first(String s){
+        String[] a = s.split("\\s+");
+        String r = "";
+        for(String x:a){
+            r+=Character.toString(x.charAt(0)).toUpperCase();
+        }
+        return r;
+    }
+    
+    static class ob {
+        String code, name, field, last;
+
+        public ob(int i, String name, String s){
+            code = "GV" + String.format("%02d", i);
+            String[] a = name.split("\\s+");
+            last = a[a.length - 1];
+            this.name = name;
+            String[] b = s.split("\\s+");
+            field = first(s);
+        }
+
+        public String toString() {
+            return code + ' ' + name + ' ' + field;
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        ArrayList<ob> a = new ArrayList<>();
+        sc.nextLine();
+        for(int i=0;i<n;i++){
+            a.add(new ob(i+1, sc.nextLine(), sc.nextLine()));
+        }
+        int q = sc.nextInt();
+        sc.nextLine();
+        while(q-->0){
+            String s = first(sc.nextLine());
+            System.out.printf("DANH SACH GIANG VIEN BO MON %s:\n", s.toUpperCase());
+            a.forEach(e -> {
+                if(e.field.compareTo(s) == 0) System.out.println(e);
+            });
+        }
+    }
+}
+J05027 - TÌM KIẾM GIẢNG VIÊN.java
+import java.util.*;
+public class Main {
+
+    static String first(String s){
+        String[] a = s.split("\\s+");
+        String r = "";
+        for(String x:a){
+            r+=Character.toString(x.charAt(0)).toUpperCase();
+        }
+        return r;
+    }
+    
+    static class ob {
+        String code, name, field, last, lowname;
+
+        public ob(int i, String name, String s){
+            code = "GV" + String.format("%02d", i);
+            String[] a = name.split("\\s+");
+            last = a[a.length - 1];
+            this.name = name;
+            lowname = name.toLowerCase();
+            String[] b = s.split("\\s+");
+            field = first(s);
+        }
+
+        public String toString() {
+            return code + ' ' + name + ' ' + field;
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        ArrayList<ob> a = new ArrayList<>();
+        sc.nextLine();
+        for(int i=0;i<n;i++){
+            a.add(new ob(i+1, sc.nextLine(), sc.nextLine()));
+        }
+        int q = sc.nextInt();
+        sc.nextLine();
+        while(q-->0){
+            String s = sc.nextLine();
+            String key = s.toLowerCase();
+            System.out.printf("DANH SACH GIANG VIEN THEO TU KHOA %s:\n", s);
+            a.forEach(e -> {
+                if(e.lowname.contains(key)) System.out.println(e);
+            });
+        }
+    }
+}
+J05028 - DANH SÁCH DOANH NGHIỆP NHẬN SINH VIÊN THỰC TẬP - 1.java
+import java.util.*;
+public class Main {
+    
+    static class ob {
+        String code, name;
+        int student;
+
+        public ob(String code, String name, int student){
+            this.code = code;
+            this.name = name;
+            this.student = student;
+        }
+
+        public String toString() {
+            return code + ' ' + name + ' ' + student;
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        ArrayList<ob> a = new ArrayList<>();
+        for(int i=0;i<n;i++){
+            sc.nextLine();
+            a.add(new ob(sc.nextLine(), sc.nextLine(), sc.nextInt()));
+        }
+        a.sort((ob x, ob y) -> {
+            if(x.student == y.student) return x.code.compareTo(y.code);
+            return y.student - x.student;
+        });
+        a.forEach(e -> System.out.println(e));
+    }
+}
+J05029 - DANH SÁCH DOANH NGHIỆP NHẬN SINH VIÊN THỰC TẬP - 2.java
+import java.util.*;
+public class Main {
+    
+    static class ob {
+        String code, name;
+        int student;
+
+        public ob(String code, String name, int student){
+            this.code = code;
+            this.name = name;
+            this.student = student;
+        }
+
+        public String toString() {
+            return code + ' ' + name + ' ' + student;
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        ArrayList<ob> a = new ArrayList<>();
+        for(int i=0;i<n;i++){
+            sc.nextLine();
+            a.add(new ob(sc.nextLine(), sc.nextLine(), sc.nextInt()));
+        }
+        a.sort((ob x, ob y) -> {
+            if(x.student == y.student) return x.code.compareTo(y.code);
+            return y.student - x.student;
+        });
+        int q = sc.nextInt();
+        while(q-->0){
+            int A = sc.nextInt(), b = sc.nextInt();
+            System.out.printf("DANH SACH DOANH NGHIEP NHAN TU %d DEN %d SINH VIEN:\n", A, b);
+            a.forEach(e ->{
+                if(e.student >= A && e.student <= b) System.out.println(e);
+            });
+        }
+    }
+}
+J05030 - BẢNG ĐIỂM THÀNH PHẦN - 1.java
+import java.util.*;
+public class Main {
+    
+    static class ob {
+        String code, name, cl;
+        float a, b, c;
+
+        public ob(String code, String name, String cl, float a, float b, float c){
+            this.code = code;
+            this.name = name;
+            this.cl = cl;
+            this.a =a;
+            this.b=b;
+            this.c=c;
+        }
+
+        public String toString() {
+            return code + ' ' + name + ' ' + cl + String.format(" %.1f %.1f %.1f", a, b, c);
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        ArrayList<ob> a = new ArrayList<>();
+        for(int i=0;i<n;i++){
+            sc.nextLine();
+            a.add(new ob(sc.nextLine(), sc.nextLine(), sc.nextLine(), sc.nextFloat(), sc.nextFloat(), sc.nextFloat()));
+        }
+        a.sort((ob x, ob y) -> {
+            return x.code.compareTo(y.code);
+        });
+        for(int i=1; i<=n; i++){
+            System.out.printf("%d %s\n", i, a.get(i-1));
+        }
+    }
+}
+J05031 - BẢNG ĐIỂM THÀNH PHẦN - 2.java
+import java.util.*;
+public class Main {
+    
+    static class ob {
+        String code, name, cl;
+        float a, b, c;
+
+        public ob(String code, String name, String cl, float a, float b, float c){
+            this.code = code;
+            this.name = name;
+            this.cl = cl;
+            this.a =a;
+            this.b=b;
+            this.c=c;
+        }
+
+        public String toString() {
+            return code + ' ' + name + ' ' + cl + String.format(" %.1f %.1f %.1f", a, b, c);
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        ArrayList<ob> a = new ArrayList<>();
+        for(int i=0;i<n;i++){
+            sc.nextLine();
+            a.add(new ob(sc.nextLine(), sc.nextLine(), sc.nextLine(), sc.nextFloat(), sc.nextFloat(), sc.nextFloat()));
+        }
+        a.sort((ob x, ob y) -> {
+            return x.name.compareTo(y.name);
+        });
+        for(int i=1; i<=n; i++){
+            System.out.printf("%d %s\n", i, a.get(i-1));
+        }
+    }
+}
+J05034 - DANH SÁCH THỰC TẬP - 1.java
+import java.util.*;
+import java.text.*;
+public class Main {
+    
+    static class ob {
+        String code, name, cl, mail, dn;
+        int stt;
+        public ob(int i, String code, String name, String cl,String mail, String dn){
+            stt = i;
+            this.code = code;
+            this.name = name; 
+            this.cl = cl;
+            this.mail = mail;
+            this.dn = dn;
+        }
+
+        public boolean is(String s){
+            return s.compareTo(dn) == 0;
+        }
+
+        public String toString() {
+            return stt + " " + code + ' ' + name + ' ' + cl + ' ' + mail + ' ' + dn;
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        ArrayList<ob> a = new ArrayList<>();
+        sc.nextLine();
+        for(int i=0;i<n;i++){
+            a.add(new ob(i+1, sc.nextLine(), sc.nextLine(), sc.nextLine(), sc.nextLine(), sc.nextLine()));
+        }
+        a.sort((ob x, ob y) -> {
+            return x.name.compareTo(y.name);
+        });
+        int q = sc.nextInt();
+        while(q-->0){
+            String s = sc.next();
+            a.forEach(e ->{
+                if(e.is(s)) System.out.println(e);
+            });
+        }
+    }
+}
+J05035 - DANH SÁCH THỰC TẬP - 2.java
+import java.util.*;
+import java.text.*;
+public class Main {
+    
+    static class ob {
+        String code, name, cl, mail, dn;
+        int stt;
+        public ob(int i, String code, String name, String cl,String mail, String dn){
+            stt = i;
+            this.code = code;
+            this.name = name; 
+            this.cl = cl;
+            this.mail = mail;
+            this.dn = dn;
+        }
+
+        public boolean is(String s){
+            return s.compareTo(dn) == 0;
+        }
+
+        public String toString() {
+            return stt + " " + code + ' ' + name + ' ' + cl + ' ' + mail + ' ' + dn;
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        ArrayList<ob> a = new ArrayList<>();
+        sc.nextLine();
+        for(int i=0;i<n;i++){
+            a.add(new ob(i+1, sc.nextLine(), sc.nextLine(), sc.nextLine(), sc.nextLine(), sc.nextLine()));
+        }
+        a.sort((ob x, ob y) -> {
+            return x.code.compareTo(y.code);
+        });
+        int q = sc.nextInt();
+        while(q-->0){
+            String s = sc.next();
+            a.forEach(e ->{
+                if(e.is(s)) System.out.println(e);
+            });
+        }
+    }
+}
+J05038 - BẢNG KÊ TIỀN LƯƠNG.java
+import java.util.*;
+import java.text.*;
+public class Main {
+    
+    static int sup(String s){
+        if(s.compareTo("GD") == 0) return 250000;
+        else if(s.compareTo("PGD") == 0) return 200000;
+        else if(s.compareTo("TP") == 0) return 180000;
+        return 150000;
+    }
+
+    static class ob {
+        String code, name, cv;
+        int sal, days, plus, sup, sum;
+        public ob(int i, String name, int sal, int days, String cv){
+            code = "NV" + String.format("%02d", i);
+            this.name = name;
+            this.days = days;
+            this.sal = sal*days;
+            this.sup = sup(cv);
+            if(days>=25) plus = this.sal/5;
+            else if(days>=22) plus = this.sal/10;
+            else plus = 0;
+            sum = this.sal + this.sup + this.plus;
+        }
+
+        public String toString() {
+            return code+' '+name+" "+sal+" "+plus+" "+sup+" "+sum;
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        ArrayList<ob> a = new ArrayList<>();
+        for(int i=0;i<n;i++){
+            sc.nextLine();
+            a.add(new ob(i+1, sc.nextLine(), sc.nextInt(), sc.nextInt(), sc.next()));
+        }
+        int sum = 0;
+        for(int i=0;i<n;i++){
+            System.out.println(a.get(i));
+            sum+=a.get(i).sum;
+        }
+        System.out.printf("Tong chi phi tien luong: %d",sum);
+    }
+}
+J05043 - TÍNH THU NHẬP CHO NHÂN VIÊN.java
+import java.util.*;
+
+public class Main {  
+    static long sub(String s){
+        if(s.compareTo("GD") == 0) return 500;
+        if(s.compareTo("PGD") == 0) return 400;
+        if(s.compareTo("TP") == 0) return 300;
+        if(s.compareTo("KT") == 0) return 250;
+        return 100;
+    }
+
+    static long tu(long total){
+        double x = (double) total;
+        if(x*2/3<25000) return Math.round(x*2/3/1000)*1000;
+        return 25000;
+    }
+
+    static class ob {
+        String code, name;
+        long sub, total, tu, remain;
+
+        public ob(int i, String name, String cv, long sday, long days){
+            code = "NV" + String.format("%02d", i);
+            this.name = name;
+            this.sub = sub(cv);
+            this.total = sday*days;
+            this.tu = tu(this.total);
+            this.remain = this.total + this.sub - this.tu;
+        }
+
+        public String toString() {
+            return code + " " + name + " " + sub + " " + total + " " + tu + " " + remain;
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        ArrayList<ob> a = new ArrayList<>();
+        for(int i=0;i<n;i++){
+            sc.nextLine();
+            a.add(new ob(i+1, sc.nextLine(), sc.nextLine(), sc.nextLong(), sc.nextLong()));
+        }
+        a.forEach(e -> System.out.println(e));
+    }
+}
+J05057 - BẢNG ĐIỂM TUYỂN SINH.java
+import java.util.*;
+import java.text.*;
+
+public class Main {  
+
+    static String fF(double x){
+        if((int) x == x) return String.format("%.0f", x);
+        return String.format("%.1f", x);
+    }
+
+    static class ob {
+        String code, name, result;
+        Double sum, fin, pri;
+
+        public ob(String code, String name, double a, double b, double c){
+            this.code = code;
+            this.name = name;
+            if(code.startsWith("KV1")) this.pri = 0.5;
+            else if(code.startsWith("KV2")) this.pri = 1.0;
+            else if(code.startsWith("KV3")) this.pri = 2.5;
+            this.sum = a*2 + b + c;
+            this.fin = this.sum + this.pri;
+            if(this.fin >= 24) this.result = "TRUNG TUYEN";
+            else this.result = "TRUOT";
+        }
+
+        public String toString() {
+            return code + " " + name + " " + fF(pri) + " " + fF(sum) + " " +this.result;
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        ArrayList<ob> a = new ArrayList<>();
+        for(int i=0;i<n;i++){
+            sc.nextLine();
+            a.add(new ob(sc.nextLine(), sc.nextLine(), sc.nextFloat(), sc.nextFloat(), sc.nextFloat()));
+        }
+        a.forEach(e -> System.out.println(e));
+    }
+}
+J05058 - SẮP XẾP KẾT QUẢ TUYỂN SINH.java
+import java.util.*;
+import java.text.*;
+
+public class Main {  
+
+    static String fF(double x){
+        if((int) x == x) return String.format("%.0f", x);
+        return String.format("%.1f", x);
+    }
+
+    static class ob {
+        String code, name, result;
+        Double sum, fin, pri;
+
+        public ob(String code, String name, double a, double b, double c){
+            this.code = code;
+            this.name = name;
+            if(code.startsWith("KV1")) this.pri = 0.5;
+            else if(code.startsWith("KV2")) this.pri = 1.0;
+            else if(code.startsWith("KV3")) this.pri = 2.5;
+            this.sum = a*2 + b + c;
+            this.fin = this.sum + this.pri;
+            if(this.fin >= 24) this.result = "TRUNG TUYEN";
+            else this.result = "TRUOT";
+        }
+
+        public String toString() {
+            return code + " " + name + " " + fF(pri) + " " + fF(fin) + " " +this.result;
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        ArrayList<ob> a = new ArrayList<>();
+        for(int i=0;i<n;i++){
+            sc.nextLine();
+            a.add(new ob(sc.nextLine(), sc.nextLine(), sc.nextFloat(), sc.nextFloat(), sc.nextFloat()));
+        }
+        a.sort((ob x, ob y) ->{
+            if(x.fin.compareTo(y.fin) == 0) return x.code.compareTo(y.code);
+            return y.fin.compareTo(x.fin);
+        });
+        a.forEach(e -> System.out.println(e));
+    }
+}
+J05059 - XÁC ĐỊNH DANH SÁCH TRÚNG TUYỂN.java
+import java.util.*;
+public class Main {
+    static double diemChuan ;
+    private static class ThiSinh implements Comparable<ThiSinh>{
+        private String id,name;
+        private double scoreT,scoreL,scoreH,priorityScore,totalScore;
+        private String tt;
+
+        ThiSinh(String id, String name, double scoreT, double scoreL, double scoreH) {
+            this.id = id;
+            this.name = chuanHoaTen(name);
+            this.scoreT = scoreT;
+            this.scoreL = scoreL;
+            this.scoreH = scoreH;
+            this.priorityScore = 0;
+            if(id.startsWith("KV1")) this.priorityScore = 0.5;
+            if(id.startsWith("KV2")) this.priorityScore = 1.0;
+            if(id.startsWith("KV3")) this.priorityScore = 2.5;
+            this.totalScore = scoreT*2+scoreL+scoreH+ this.priorityScore;
+            
+        }
+        static String chuanHoaTen(String s){
+            s = s.trim().toLowerCase();
+            String res = "" + Character.toUpperCase(s.charAt(0));
+            for(int i=1; i< s.length();i++){
+                if(Character.isLetter(s.charAt(i))){
+                    if(s.charAt(i-1) == ' ') res+= " "+ Character.toUpperCase(s.charAt(i));
+                    else res += s.charAt(i);
+                }
+            }
+            return res;
+        }
+        
+        @Override
+        public int compareTo(ThiSinh o) {
+            if(this.totalScore<o.totalScore) return 1;
+            if(this.totalScore>o.totalScore) return -1;
+            return this.id.compareTo(o.id);
+        }        
+        
+        void inThongTin(){
+            System.out.print(this.id+' '+this.name+' ');
+            if((int)this.priorityScore == this.priorityScore ) System.out.printf("%.0f ",this.priorityScore);
+            else  System.out.printf("%.1f ",this.priorityScore);
+            if((int)this.totalScore == this.totalScore ) System.out.printf("%.0f ",this.totalScore);
+            else  System.out.printf("%.1f ",this.totalScore);
+            if(this.totalScore>=diemChuan) this.tt = "TRUNG TUYEN";
+            else this.tt = "TRUOT";
+            System.out.println(this.tt);
+        }
+    }
+    public static void main(String []args){
+        Scanner sc = new Scanner(System.in);
+        ArrayList<ThiSinh> ds = new ArrayList<>();
+        int t = sc.nextInt();
+        while(t-->0){
+            sc.nextLine();
+            ds.add(new ThiSinh(sc.nextLine(),sc.nextLine(),sc.nextDouble(),sc.nextDouble(),sc.nextDouble()));
+        }
+        int k = sc.nextInt();
+        Collections.sort(ds);
+        diemChuan = ds.get(k-1).totalScore;
+        System.out.printf("%.1f\n",diemChuan);
+        for(ThiSinh tmp : ds) 
+            tmp.inThongTin();
+    }
+}
+J07010 - DANH SÁCH SINH VIÊN TRONG FILE - 2.java
+import java.util.*;
+import java.io.*;
+
+public class Main{
+    static String toD(String s){
+        String[] d = s.split("/");
+        for(int i=0; i<=1; i++){
+            while(d[i].length()<2) d[i] = "0" + d[i];
+        }
+        return d[0] + "/" + d[1] + "/" + d[2];
+    }
+    static String msv(int i){
+        String s = Integer.toString(i);
+        while(s.length()<3) s = "0" + s;
+        return "B20DCCN" + s;
+    }
+    public static void main(String[] args) throws IOException{
+        Scanner sc = new Scanner(new File("SV.in"));
+        int t = sc.nextInt();
+        for(int i=1; i<=t; i++){
+            sc.nextLine();
+            System.out.printf("%s %s %s %s %.2f\n", msv(i), sc.nextLine(), sc.nextLine(),
+            toD(sc.next()), sc.nextFloat());
+        }
+    }
+}
+J07013 - DANH SÁCH SINH VIÊN TRONG FILE NHỊ PHÂN.java
+danhsachsinhvien1/SinhVien.java
+package danhsachsinhvien1;
+
+import java.io.*;
+import java.text.*;
+import java.util.*;
+
+public class SinhVien implements Serializable{
+    private String ma, ten, lop;
+    private Date ngaysinh;
+    private float gpa;
+
+    public SinhVien(int id, String ten, String lop, String ngaysinh, float gpa) throws ParseException{
+        this.ma = String.format("B20DCCN%03d", id);
+        this.ten = ten;
+        this.lop = lop;
+        SimpleDateFormat f = new SimpleDateFormat("dd/MM/yyyy");
+        this.ngaysinh = f.parse(ngaysinh);
+        this.gpa = gpa;
+    }
+    @Override 
+    public String toString(){
+        SimpleDateFormat f = new SimpleDateFormat("dd/MM/yyyy");
+        return ma + " " + ten + " " + lop + " " + f.format(ngaysinh) + " " + String.format("%.2f", gpa);
+    }
+}
+
+danhsachsinhvien1/test.java
+package danhsachsinhvien1;
+import java.util.*;
+import java.io.*;
+
+public class test {
+    public static void main(String[] args) throws IOException, ClassNotFoundException{
+        ObjectInputStream o = new ObjectInputStream(new FileInputStream("SV.in"));
+        ArrayList<SinhVien> a = (ArrayList<SinhVien>) o.readObject();
+        a.forEach(e -> System.out.println(e));
+    }
+}
+J07018 - CHUẨN HÓA DANH SÁCH SINH VIÊN.java
+import java.util.*;
+import java.io.*;
+public class Main {
+    
+    static String cleanName(String s) {
+        String[] a = s.trim().split("\\s+");
+        for (int i = 0; i < a.length; i++) {
+            a[i] = Character.toString(a[i].charAt(0)).toUpperCase() + a[i].substring(1).toLowerCase();
+        }
+        return String.join(" ", a);
+    }
+
+    static String cleanDate(String s) {
+        String[] a = s.split("/");
+        for (int i = 0; i <= 1; i++) {
+            a[i] = String.format("%02d", Integer.parseInt(a[i]));
+        }
+        return String.join("/", a);
+    }
+
+    static class ob {
+        String code, name, cl, date;
+        Double gpa;
+
+        public ob(int i, String name, String cl, String date, double gpa) {
+            this.code = "B20DCCN" + String.format("%03d", i);
+            this.name = cleanName(name);
+            this.cl = cl;
+            this.date = cleanDate(date);
+            this.gpa = gpa;
+        }
+
+        @Override
+        public String toString() {
+            return code + " " + name + " " + cl + " " + date + " " + String.format("%.02f", gpa);
+        }
+    }
+
+    public static void main(String[] args) throws IOException {
+        Locale.setDefault(Locale.US);
+        Scanner sc = new Scanner(new File("SINHVIEN.in"));
+        int n = sc.nextInt();
+        ArrayList<ob> a = new ArrayList<>();
+        for (int i = 0; i < n; i++) {
+            sc.nextLine();
+            a.add(new ob(i + 1, sc.nextLine(), sc.nextLine(), sc.nextLine(), sc.nextDouble()));
+        }
+        a.forEach(e -> System.out.println(e));
+    }
+}
+J07021 - CHUẨN HÓA XÂU HỌ TÊN TRONG FILE.java
+import java.util.Scanner;
+import java.io.File;
+import java.io.IOException;
+public class Main{
+    static char up(char x){
+        if('a'<=x && x<='z') return (char)((int)x-32);
+        return x;
+    }
+    static String re(String name){
+        String[] a = name.split("[' ']+");
+        String r = "";
+        for(int i=0; i<a.length; i++){
+            if(a[i].length() == 0) continue;
+            String s = Character.toString(up(a[i].charAt(0))) + a[i].substring(1);
+            r += s + " ";
+        }
+        return r;
+    }
+    public static void main(String[] args) throws IOException {
+        Scanner sc = new Scanner(new File("DATA.in"));
+        while(sc.hasNextLine()){
+            String name = sc.nextLine();
+            if(name == "") continue;
+            if(name.equals("END")) break;
+            System.out.println(re(name.toLowerCase()));
+        }
+    }
+}
+J07033 - DANH SÁCH SINH VIÊN TRONG FILE - 1.java
+import java.util.Scanner;
+import java.io.File;
+import java.io.IOException;
+import java.util.TreeSet;
+
+public class Main{
+    static char up(char x){
+        if('a'<=x && x<='z') return (char)((int)x-32);
+        return x;
+    }
+    static String re(String name){
+        String[] a = name.split("[' ']+");
+        String r = "";
+        for(int i=0; i<a.length; i++){
+            if(a[i].length() == 0) continue;
+            String s = Character.toString(up(a[i].charAt(0))) + a[i].substring(1);
+            r += s + " ";
+        }
+        return r;
+    }
+    static class student{
+        String code, name, method, mail;
+        public student(String c, String n, String m, String em){
+            code=c;
+            name=re(n.toLowerCase());
+            method=m;
+            mail=em;
+        }
+        public boolean big(student b){
+            if(code.compareTo(b.code) > 0) return true;
+            return false;
+        }
+        public String toString(){
+            return code + " " + name + method + " " + mail;
+        }
+    }
+    public static void main(String[] args)throws IOException{
+        Scanner sc = new Scanner(new File("SINHVIEN.in"));
+        // Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        student[] a = new student[n];
+        sc.nextLine();
+        for(int i=0; i<n; i++){
+            a[i] = new student(sc.nextLine(), sc.nextLine(), sc.nextLine(), sc.nextLine());
+        }
+        student tmp;
+        for(int i=0; i<n-1; i++){
+            for(int j=i+1; j<n; j++){
+                if(a[i].big(a[j])){
+                    tmp=a[i];
+                    a[i]=a[j];
+                    a[j]=tmp;
+                }
+            }
+        }
+        for(int i=0;i<n;i++) System.out.println(a[i]);
+    }
+}
+J07034 - DANH SÁCH MÔN HỌC.java
+import java.util.Scanner;
+import java.io.File;
+import java.io.IOException;
+import java.util.TreeSet;
+
+public class Main{
+    static class sub{
+        String code, name, method;
+        public sub(String c, String n, String m){
+            code=c;
+            name=n;
+            method=m;
+        }
+        public boolean big(sub b){
+            if(name.compareTo(b.name) > 0) return true;
+            return false;
+        }
+        public String toString(){
+            return code + " " + name + " " + method;
+        }
+    }
+    public static void main(String[] args)throws IOException{
+        Scanner sc = new Scanner(new File("MONHOC.in"));
+        // Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        sub[] a = new sub[n];
+        sc.nextLine();
+        for(int i=0; i<n; i++){
+            a[i] = new sub(sc.nextLine(), sc.nextLine(), sc.nextLine());
+        }
+        sub tmp;
+        for(int i=0; i<n-1; i++){
+            for(int j=i+1; j<n; j++){
+                if(a[i].big(a[j])){
+                    tmp=a[i];
+                    a[i]=a[j];
+                    a[j]=tmp;
+                }
+            }
+        }
+        for(int i=0;i<n;i++) System.out.println(a[i]);
+    }
+}
+J07035 - BẢNG ĐIỂM THEO MÔN HỌC.java
+import java.util.*;
+import java.io.*;
+import java.text.*;
+public class Main {
+
+    static String cleanName(String name){
+        String[] a = name.trim().split("\\s+");
+        for(int i=0;i<a.length;i++) a[i] = Character.toString(a[i].charAt(0)).toUpperCase() + a[i].substring(1).toLowerCase();
+        return String.join(" ", a);
+    }
+
+    static class MH{
+        String code, name, tc;
+        public MH(String code, String name, String tc){
+            this.code = code;
+            this.name = name;
+            this.tc = tc;
+        }
+
+        @Override
+        public String toString(){
+            return name;
+        }
+    }
+
+    static class SV{
+        String code, name, cl, mail;
+        public SV(String code, String name, String cl, String mail){
+            this.code = code;
+            this.name = cleanName(name);
+            this.cl = cl;
+            this.mail = mail;
+        }
+    }
+
+    static class BD{
+        MH mh;
+        SV sv;
+        String point;
+        Double Point;
+
+        public BD(SV sv, MH mh, String point){
+            this.mh = mh;
+            this.sv = sv;
+            this.point = point;
+            this.Point = Double.parseDouble(point);
+        }
+
+        @Override 
+        public String toString(){
+            return sv.code + " " + sv.name + " " + sv.cl + " " + point;
+        }
+    }
+
+    public static void main(String[] args) throws IOException {
+        Scanner sc_sv = new Scanner(new File("SINHVIEN.in"));
+        Scanner sc_mh = new Scanner(new File("MONHOC.in"));
+        Scanner sc_bd = new Scanner(new File("BANGDIEM.in"));
+        HashMap<String, SV> hsv = new HashMap<>();
+        HashMap<String, MH> hmh = new HashMap<>();
+        int nsv = sc_sv.nextInt();
+        sc_sv.nextLine();
+        for(int i=0;i<nsv;i++){
+            SV x = new SV(sc_sv.nextLine(), sc_sv.nextLine(), sc_sv.nextLine(), sc_sv.nextLine());
+            hsv.put(x.code, x);
+        }
+        int nmh = sc_mh.nextInt();
+        sc_mh.nextLine();
+        for(int i=0;i<nmh;i++){
+            MH x = new MH(sc_mh.nextLine(), sc_mh.nextLine(), sc_mh.nextLine());
+            hmh.put(x.code, x);
+        }
+        int nbd = sc_bd.nextInt();
+        ArrayList<BD> a = new ArrayList<>();
+        for(int i=0;i<nbd;i++){
+            a.add(new BD(hsv.get(sc_bd.next()), hmh.get(sc_bd.next()), sc_bd.next()));
+        }
+        a.sort((BD x, BD y) -> {
+            if(x.Point == y.Point) return x.sv.code.compareTo(y.sv.code);
+            return y.Point.compareTo(x.Point);
+        });
+        int q = sc_bd.nextInt();
+        while(q-->0){
+            String code = sc_bd.next();
+            System.out.printf("BANG DIEM MON %s:\n", hmh.get(code));
+            a.forEach(e -> {
+                if(e.mh.code.compareTo(code) == 0) System.out.println(e);
+            });
+        }
+    }
+}
+J07036 - BẢNG ĐIỂM THEO LỚP.java
+import java.util.*;
+import java.io.*;
+import java.text.*;
+public class Main {
+
+    static String cleanName(String name){
+        String[] a = name.trim().split("\\s+");
+        for(int i=0;i<a.length;i++) a[i] = Character.toString(a[i].charAt(0)).toUpperCase() + a[i].substring(1).toLowerCase();
+        return String.join(" ", a);
+    }
+
+    static class MH{
+        String code, name, tc;
+        public MH(String code, String name, String tc){
+            this.code = code;
+            this.name = name;
+            this.tc = tc;
+        }
+
+        @Override
+        public String toString(){
+            return name;
+        }
+    }
+
+    static class SV{
+        String code, name, cl, mail;
+        public SV(String code, String name, String cl, String mail){
+            this.code = code;
+            this.name = cleanName(name);
+            this.cl = cl;
+            this.mail = mail;
+        }
+    }
+
+    static class BD{
+        MH mh;
+        SV sv;
+        String point;
+        Double Point;
+
+        public BD(SV sv, MH mh, String point){
+            this.mh = mh;
+            this.sv = sv;
+            this.point = point;
+            this.Point = Double.parseDouble(point);
+        }
+
+        @Override 
+        public String toString(){
+            return sv.code + " " + sv.name + " " + mh.code + " " + mh.name + " " + point;
+        }
+    }
+
+    public static void main(String[] args) throws IOException {
+        Scanner sc_sv = new Scanner(new File("SINHVIEN.in"));
+        Scanner sc_mh = new Scanner(new File("MONHOC.in"));
+        Scanner sc_bd = new Scanner(new File("BANGDIEM.in"));
+        HashMap<String, SV> hsv = new HashMap<>();
+        HashMap<String, MH> hmh = new HashMap<>();
+        int nsv = sc_sv.nextInt();
+        sc_sv.nextLine();
+        for(int i=0;i<nsv;i++){
+            SV x = new SV(sc_sv.nextLine(), sc_sv.nextLine(), sc_sv.nextLine(), sc_sv.nextLine());
+            hsv.put(x.code, x);
+        }
+        int nmh = sc_mh.nextInt();
+        sc_mh.nextLine();
+        for(int i=0;i<nmh;i++){
+            MH x = new MH(sc_mh.nextLine(), sc_mh.nextLine(), sc_mh.nextLine());
+            hmh.put(x.code, x);
+        }
+        int nbd = sc_bd.nextInt();
+        ArrayList<BD> a = new ArrayList<>();
+        for(int i=0;i<nbd;i++){
+            a.add(new BD(hsv.get(sc_bd.next()), hmh.get(sc_bd.next()), sc_bd.next()));
+        }
+        a.sort((BD x, BD y) -> {
+            if(x.mh.code.compareTo(y.mh.code) == 0) return x.sv.code.compareTo(y.sv.code);
+            return x.mh.code.compareTo(y.mh.code);
+        });
+        int q = sc_bd.nextInt();
+        while(q-->0){
+            String code = sc_bd.next();
+            System.out.printf("BANG DIEM lop %s:\n", code);
+            a.forEach(e -> {
+                if(e.sv.cl.compareTo(code) == 0) System.out.println(e);
+            });
+        }
+    }
+}
+J07038 - DANH SÁCH THỰC TẬP - 3.java
+import java.io.*;
+import java.util.*;
+
+public class Main {
+
+    static String cleanName(String s) {
+        String[] a = s.trim().split("\\s+");
+        for (int i = 0; i < a.length; i++)
+            a[i] = Character.toString(a[i].charAt(0)).toUpperCase() + a[i].substring(1).toLowerCase();
+        return String.join(" ", a);
+    }
+
+    static class sv {
+        String code, name, cl, mail;
+
+        public sv(String code, String name, String cl, String mail) {
+            this.code = code;
+            this.name = cleanName(name);
+            this.cl = cl;
+            this.mail = mail;
+        }
+
+        public String toString() {
+            return code + " " + name + " " + cl;
+        }
+    }
+    
+    static class dn {
+        ArrayList<sv> a;
+        String code, name;
+        int max;
+        
+        public dn(String code, String name, int max) {
+            a = new ArrayList<>();
+            this.code = code;
+            this.name = name;
+            this.max = max;
+        }
+
+        @Override
+        public String toString() {
+            String s = String.format("DANH SACH THUC TAP TAI %s:\n", name);
+            String[] arr = new String[Math.min(a.size(), max)];
+            for (int i = 0; i < arr.length; i++)
+                arr[i] = a.get(i).toString();
+            return s + String.join("\n", arr);
+        }
+    }
+
+    public static void main(String[] args) throws IOException {
+        Scanner sv_sc = new Scanner(new File("SINHVIEN.in"));
+        Scanner dn_sc = new Scanner(new File("DN.in"));
+        Scanner tt_sc = new Scanner(new File("THUCTAP.in"));
+        HashMap<String, sv> hsv = new HashMap<>();
+        HashMap<String, dn> hdn = new HashMap<>();
+        int nsv = sv_sc.nextInt();
+        sv_sc.nextLine();
+        for (int i = 0; i < nsv; i++) {
+            sv x = new sv(sv_sc.nextLine(), sv_sc.nextLine(), sv_sc.nextLine(), sv_sc.nextLine());
+            hsv.put(x.code, x);
+        }
+        sv_sc.close();
+        int ndn = dn_sc.nextInt();
+        for (int i = 0; i < ndn; i++) {
+            dn_sc.nextLine();
+            dn x = new dn(dn_sc.nextLine(), dn_sc.nextLine(), dn_sc.nextInt());
+            hdn.put(x.code, x);
+        }
+        dn_sc.close();
+        int ntt = tt_sc.nextInt();
+        for (int i = 0; i < ntt; i++) {
+            String sv_code = tt_sc.next();
+            String dn_code = tt_sc.next();
+            dn x = hdn.get(dn_code);
+                x.a.add(hsv.get(sv_code));
+        }
+        hdn.forEach((k, v) -> {
+            v.a.sort((sv x, sv y) -> x.code.compareTo(y.code));
+        });
+        int q = tt_sc.nextInt();
+        while (q-- > 0) {
+            String code = tt_sc.next();
+            System.out.println(hdn.get(code));
+        }
+    }
+}
+J07052 - DANH SÁCH TRÚNG TUYỂN.java
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Scanner;
+public class DanhSachTrungTuyen {
+    static double diemChuan ;
+    private static class ThiSinh implements Comparable<ThiSinh>{
+        private String id,name;
+        private double scoreT,scoreL,scoreH,priorityScore,totalScore;
+        private String tt;
+
+        ThiSinh(String id, String name, double scoreT, double scoreL, double scoreH) {
+            this.id = id;
+            this.name = chuanHoaTen(name);
+            this.scoreT = scoreT;
+            this.scoreL = scoreL;
+            this.scoreH = scoreH;
+            this.priorityScore = 0;
+            if(id.startsWith("KV1")) this.priorityScore = 0.5;
+            if(id.startsWith("KV2")) this.priorityScore = 1.0;
+            if(id.startsWith("KV3")) this.priorityScore = 2.5;
+            this.totalScore = scoreT*2+scoreL+scoreH+ this.priorityScore;
+            
+        }
+        static String chuanHoaTen(String s){
+            s = s.trim().toLowerCase();
+            String res = "" + Character.toUpperCase(s.charAt(0));
+            for(int i=1; i< s.length();i++){
+                if(Character.isLetter(s.charAt(i))){
+                    if(s.charAt(i-1) == ' ') res+= " "+ Character.toUpperCase(s.charAt(i));
+                    else res += s.charAt(i);
+                }
+            }
+            return res;
+        }
+        
+        @Override
+        public int compareTo(ThiSinh o) {
+            if(this.totalScore<o.totalScore) return 1;
+            if(this.totalScore>o.totalScore) return -1;
+            return this.id.compareTo(o.id);
+        }        
+        
+        void inThongTin(){
+            System.out.print(this.id+' '+this.name+' ');
+            if((int)this.priorityScore == this.priorityScore ) System.out.printf("%.0f ",this.priorityScore);
+            else  System.out.printf("%.1f ",this.priorityScore);
+            if((int)this.totalScore == this.totalScore ) System.out.printf("%.0f ",this.totalScore);
+            else  System.out.printf("%.1f ",this.totalScore);
+            if(this.totalScore>=diemChuan) this.tt = "TRUNG TUYEN";
+            else this.tt = "TRUOT";
+            System.out.println(this.tt);
+        }
+    }
+    public static void main(String []args) throws FileNotFoundException{
+        Scanner sc = new Scanner(new File("THISINH.in"));
+        ArrayList<ThiSinh> ds = new ArrayList<>();
+        int t = sc.nextInt();
+        while(t-->0){
+            sc.nextLine();
+            ds.add(new ThiSinh(sc.nextLine(),sc.nextLine(),sc.nextDouble(),sc.nextDouble(),sc.nextDouble()));
+        }
+        int k = sc.nextInt();
+        Collections.sort(ds);
+        diemChuan = ds.get(k-1).totalScore;
+        System.out.printf("%.1f\n",diemChuan);
+        for(ThiSinh tmp : ds) 
+            tmp.inThongTin();
+    }
+}
+J07053 - XÉT TUYỂN.java
+import java.util.*;
+import java.io.*;
+import java.text.DecimalFormat;
+
+public class Main{
+    static String stdDate(String s){
+        String[] a = s.split("/");
+        String r = "";
+        for(String i:a){
+            if(i.length() == 1) i = "0" + i;
+            r = r + i + '/';
+        }
+        return r;
+    }
+    static String stdName(String s){
+        String[] n = s.toLowerCase().split("[' ']+");
+        String r = "";
+        for(int i=0; i<n.length; i++){
+            if(n[i].length() == 0) continue;
+            r = r + Character.toString(n[i].charAt(0)).toUpperCase() + n[i].substring(1) + " ";
+        }
+        return r;
+    }
+    static class person{
+        String code, name, date, type;
+        double lt, th, plus;
+        int sum, age;
+        public person(int i, String n, String d, double a, double b){
+            code = String.format("PH%02d", i);
+            name = stdName(n);
+            date = stdDate(d);
+            age = 2021 - Integer.parseInt(date.split("/")[2]);
+            lt = a;
+            th = b;
+            if(a >= 8 && b >= 8) plus = 1;
+            else if(a >= 7.5 && b >= 7.5) plus = 0.5;
+            else plus = 0;
+            sum = (int)(Math.round((lt + th) / 2 + plus));
+            if(sum > 10) sum = 10;
+            if(sum >= 9) type = "Xuat sac";
+            else if(sum == 8) type = "Gioi";
+            else if(sum == 7) type = "Kha";
+            else if(sum >= 5) type = "Trung binh";
+            else type = "Truot";
+        }
+
+        @Override
+        public String toString(){
+            return code + ' ' + name + age + ' ' + sum + ' ' + type;
+        }
+    }
+    public static void main(String[] arg)throws IOException{
+        // Scanner sc = new Scanner(System.in);
+        Scanner sc = new Scanner(new File("XETTUYEN.in"));
+        int n = sc.nextInt();
+        ArrayList<person> a = new ArrayList<>();
+        for(int i=1; i<=n; i++){
+            sc.nextLine();
+            a.add(new person(i, sc.nextLine(), sc.next(), sc.nextDouble(), sc.nextDouble()));
+        }
+        a.forEach(e -> System.out.println(e));
+    }
+}
+J07054 - TÍNH ĐIỂM TRUNG BÌNH.java
+import java.util.*;
+import java.io.*;
+
+public class Main{
+    static String stdName(String s){
+        String[] n = s.toLowerCase().split("[' ']+");
+        String r = "";
+        for(int i=0; i<n.length; i++){
+            if(n[i].length() == 0) continue;
+            r = r + Character.toString(n[i].charAt(0)).toUpperCase() + n[i].substring(1) + " ";
+        }
+        return r;
+    }
+    static class person{
+        String code, name;
+        String tbc;
+        int rank;
+        public person(int i, String n, double a, double b, double c){
+            code = String.format("SV%02d", i);
+            name = stdName(n);
+            tbc = String.format("%.2f", (a*3 + b*3 + c*2)/8);
+        }
+    }
+    public static void main(String[] arg)throws IOException{
+        // Scanner sc = new Scanner(System.in);
+        Scanner sc = new Scanner(new File("BANGDIEM.in"));
+        int n = sc.nextInt();
+        ArrayList<person> a = new ArrayList<>();
+        for(int i=1; i<=n; i++){
+            sc.nextLine();
+            a.add(new person(i, sc.nextLine(), sc.nextDouble(), sc.nextDouble(), sc.nextDouble()));
+        }
+        Collections.sort(a, new Comparator<person>() {
+            @Override
+            public int compare(person a, person b){
+                if(a.tbc.compareTo(b.tbc) == 0) return a.code.compareTo(b.code);
+                return -a.tbc.compareTo(b.tbc);
+            }
+        });
+
+        int rank = 1;
+        for(int i=0; i<a.size(); i++){
+            if(i>0 && a.get(i).tbc.compareTo(a.get(i-1).tbc) == 0){
+                a.get(i).rank = a.get(i-1).rank;
+                rank++;
+            }else{
+                a.get(i).rank = rank;
+                rank++;
+            }
+            person x = a.get(i);
+            System.out.println(x.code + ' ' + x.name + x.tbc + ' ' + x.rank);
+        }
+    }
+}
+J07055 - XẾP LOẠI.java
+import java.util.*;
+import java.io.*;
+
+public class Main{
+    static String stdName(String s){
+        String[] n = s.toLowerCase().split("[' ']+");
+        String r = "";
+        for(int i=0; i<n.length; i++){
+            if(n[i].length() == 0) continue;
+            r = r + Character.toString(n[i].charAt(0)).toUpperCase() + n[i].substring(1) + " ";
+        }
+        return r;
+    }
+    static class person{
+        String code, name, type, TBC;
+        double tbc;
+        public person(int i, String n, double a, double b, double c){
+            code = String.format("SV%02d", i);
+            name = stdName(n);
+            tbc = (a*0.25 + b*0.35 + c*0.4);
+            if(tbc>=8) type = "GIOI";
+            else if(tbc>=6.5) type = "KHA";
+            else if(tbc>=5) type = "TRUNG BINH";
+            else type = "KEM";
+            TBC = String.format("%.2f", tbc);
+        }
+
+        @Override
+        public String toString(){
+            return code + ' ' + name + TBC + ' ' + type;
+        }
+    }
+    public static void main(String[] arg)throws IOException{
+        // Scanner sc = new Scanner(System.in);
+        Scanner sc = new Scanner(new File("BANGDIEM.in"));
+        int n = sc.nextInt();
+        ArrayList<person> a = new ArrayList<>();
+        for(int i=1; i<=n; i++){
+            sc.nextLine();
+            a.add(new person(i, sc.nextLine(), sc.nextDouble(), sc.nextDouble(), sc.nextDouble()));
+        }
+        Collections.sort(a, new Comparator<person>() {
+            @Override
+            public int compare(person a, person b){
+                int c = a.TBC.compareTo(b.TBC);
+                if(c==0) return a.code.compareTo(b.code);
+                return -c;
+            }
+        });
+        a.forEach(e -> System.out.println(e));
+    }
+}
+J07057 - ĐIỂM TUYỂN SINH.java
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.Scanner;
+class ThiSinh{
+    private String maTS, hoTen, danToc, khuVuc;
+    private float diemThi;
+    private static int id = 1;
+    public ThiSinh(String hoTen, String danToc, String khuVuc, float diemThi) {
+        this.maTS = "TS" + String.format("%02d", id++);
+        this.hoTen = hoTen;
+        this.danToc = danToc;
+        this.khuVuc = khuVuc;
+        this.diemThi = diemThi;
+    }
+
+    public String getMaTS() {
+        return maTS;
+    }
+    public void chuanHoaTen(){
+        String[] arr = this.hoTen.trim().split("\\s+");
+        StringBuilder sb = new StringBuilder();
+        for(String x : arr){
+            sb.append(Character.toUpperCase(x.charAt(0)));
+            for(int j = 1; j < x.length(); j++){
+                sb.append(Character.toLowerCase(x.charAt(j)));
+            }
+            sb.append(" ");
+        }
+        sb.deleteCharAt(sb.length() - 1);
+        this.hoTen = sb.toString();
+    }
+    public float diemUuTien(){
+        float diem = 0;
+        if("1".equals(this.khuVuc)) diem += 1.5;
+        else if("2".equals(this.khuVuc)) diem += 1;
+        if(!"Kinh".equals(this.danToc)) diem += 1.5;
+        return diem;
+    }
+    public float tongDiem(){
+        return this.diemThi + this.diemUuTien();
+    }
+    public String trangThai(){
+        if(this.tongDiem() >= 20.5) return "Do";
+        return "Truot";
+    }
+    
+    @Override
+    public String toString(){
+        return this.maTS + " " + this.hoTen + " " + String.format("%.1f", this.tongDiem()) + " " + this.trangThai();
+    }
+}
+public class J07057 {
+    public static void main(String[] args) throws FileNotFoundException {
+        Scanner sc = new Scanner(new File("THISINH.in"));
+        int n = sc.nextInt();
+        ArrayList <ThiSinh> list = new ArrayList<>();
+        while(n-- > 0){
+            sc.nextLine();
+            String hoTen = sc.nextLine();
+            float diemThi = sc.nextFloat();
+            sc.nextLine();
+            String danToc = sc.nextLine();
+            String khuVuc = sc.next();
+            ThiSinh ts = new ThiSinh(hoTen, danToc, khuVuc, diemThi);
+            ts.chuanHoaTen();
+            list.add(ts);
+        }
+        Collections.sort(list, new Comparator<ThiSinh>(){
+            @Override
+            public int compare(ThiSinh o1, ThiSinh o2) {
+                if(o2.tongDiem() == o1.tongDiem())
+                    return o1.getMaTS().compareTo(o2.getMaTS());
+                if(o1.tongDiem() < o2.tongDiem())
+                    return 1;
+                return -1;
+            }
+        });
+        for(ThiSinh x : list){
+            System.out.println(x);
+        }
+    }
+}
+J07081 - SẮP XẾP DANH SÁCH SINH VIÊN.java
+import java.util.*;
+import java.io.*;
+
+public class Main {
+    static class ob{
+        String first, last, full, msv, sdt, email;
+        public ob(String m, String n, String s, String e){
+            msv = m;
+            sdt = s;
+            String[] a = n.trim().split("\\s+");
+            first = a[0];
+            last = a[a.length-1];
+            full = n;
+            email = e;
+        }
+
+        @Override
+        public String toString(){
+            return msv + ' ' + full + ' ' + sdt + ' ' + email;
+        }
+    }
+    public static void main(String[] args) throws IOException {
+        Scanner sc = new Scanner(new File("SINHVIEN.in"));
+        // Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        ArrayList<ob> a = new ArrayList<>();
+        sc.nextLine();
+        for(int i=0;i<n;i++) a.add(new ob(sc.nextLine(), sc.nextLine(), sc.nextLine(), sc.nextLine()));
+        a.sort((ob x, ob y) -> {
+            if(x.last.compareTo(y.last) == 0){
+                if(x.first.compareTo(y.first) == 0){
+                    if(x.full.compareTo(y.full) == 0) return x.msv.compareTo(y.msv);
+                    return x.full.compareTo(y.full);
+                }
+                return x.first.compareTo(y.first);
+            }
+            return x.last.compareTo(y.last);
+        });
+        a.forEach(e -> System.out.println(e));
+    }
+}
+
